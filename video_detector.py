@@ -31,6 +31,8 @@ def detect_video(input_video, output_video):
         (width, height)
     )
 
+    frame_count = 0
+
     while True:
 
         ret, frame = cap.read()
@@ -38,11 +40,23 @@ def detect_video(input_video, output_video):
         if not ret:
             break
 
+        frame_count += 1
+        print("Processing frame:", frame_count)
+
         results = model.predict(frame, verbose=False)
 
         annotated_frame = results[0].plot()
 
         out.write(annotated_frame)
 
+    print("Total frames processed:", frame_count)
+
     cap.release()
     out.release()
+    cv2.destroyAllWindows()
+
+    print("Video saved to:", output_video)
+    print("File exists:", os.path.exists(output_video))
+
+    if os.path.exists(output_video):
+        print("File size:", os.path.getsize(output_video), "bytes")

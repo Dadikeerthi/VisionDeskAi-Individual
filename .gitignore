@@ -7,3 +7,7 @@ uploads/
 train/
 valid/
 test/
+detector/
+chroma_db/
+documents/
+.env
